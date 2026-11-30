@@ -13,10 +13,14 @@ Laurea University of Applied Sciences - Team 12
 ## Project Structure
 - `pages/LoginPage.ts` (Santeri K)
 - `pages/CartCheckoutPage.ts` (Petteri E)
+- `pages/InventoryPage.ts` (Jani F)
+- `pages/ProductDetailsPage.ts` (Jani F)
 - `test-data/testData.ts` (Santeri K)
 - `test-data/cartCheckoutData.ts` (Petteri E)
+- `test-data/catalogData.ts` (Jani F)
 - `tests/login.spec.ts` (Santeri K)
 - `tests/cartAndCheckout.spec.ts` (Petteri E)
+- `tests/catalog.spec.ts` (Jani F)
 - `playwright.config.ts`
 - `package.json`
 - `README.md`
@@ -50,3 +54,18 @@ Laurea University of Applied Sciences - Team 12
 | TC-10 Add Multiple Products And Remove One From Cart | new | Positive | Adding two products and removing one updates the badge to 1 |
 | TC-11 Checkout Form Required Field Validation | TS-05 / TC-06 | Negative | Submitting checkout form without First Name displays required error banner |
 | TC-12 End-To-End Checkout With Tax Calculation | TS-05 / TC-05 | Positive | Full checkout flow, 8% tax calculation ($2.40), total ($32.39), and order confirmation |
+
+### Jani F: Catalog, Product Details & problem_user (`tests/catalog.spec.ts`)
+
+| Playwright test | Test Plan reference | Type | What it verifies |
+|---|---|---|---|
+| TC-05 Sort Products By Price Low To High | TS-03 / TC-03 (lohi) | Positive | Prices in ascending numeric order (first $7.99, last $49.99) |
+| TC-06 Sort Products By Name Z To A | new (sort option `za`) | Positive | Names in reverse alphabetical order |
+| TC-07 Product Details Page Matches Catalog Title And Price | new | Positive | Detail page name and price equal the catalog card values |
+| TC-08 Broken Product Images Are Detected For problem_user | new, problem_user persona | Negative / special case | All 6 products show the same placeholder image; defect is detected |
+| TC-08a Control: standard_user Has No Broken Product Images | control for TC-08 | Positive | Same detection finds no defects for standard_user |
+
+Notes:
+- Price sorting is checked as *non-strict* ascending, because two products cost $15.99 (the Test Plan says "strictly ascending", which would fail on correct behaviour).
+- TC-08 passes when the defect is found; TC-08a is the control that rules out false positives.
+- The same five tests exist in the Robot Framework repo (`tests/catalog.robot`) with the same IDs.
